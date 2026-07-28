@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Precise is an iPhone keyboard with dedicated cursor controls for exact text editing."
+  />
+  <meta property="og:title" content="Precise — Early Access" />
+  <meta
+    property="og:description"
+    content="Move the cursor exactly where you want. Join the early-access waitlist."
+  />
+  <meta property="og:type" content="website" />
+
+  <title>Precise — Early Access</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --line: #d2d2d7;
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --keyboard: #d1d3d8;
+      --key: #ffffff;
+      --key-dark: #adb1b8;
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "SF Pro Text",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .header-link {
+      color: var(--blue);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    main {
+      padding: 72px 0 56px;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--blue);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: clamp(52px, 8vw, 96px);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+      font-weight: 700;
+    }
+
+    .subhead {
+      max-width: 700px;
+      margin: 28px auto 0;
+      color: var(--muted);
+      font-size: clamp(20px, 2.4vw, 27px);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+
+    .signup {
+      max-width: 520px;
+      margin: 34px auto 0;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+      margin: 0;
+    }
+
+    input[type="email"] {
+      flex: 1;
+      min-width: 0;
+      height: 52px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 20px;
+      font: inherit;
+      font-size: 16px;
+      outline: none;
+      transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    input[type="email"]:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+    }
+
+    input::placeholder {
+      color: #86868b;
+    }
+
+    button {
+      height: 52px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--blue);
+      color: white;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background 160ms ease,
+        transform 160ms ease;
+    }
+
+    button:hover {
+      background: var(--blue-hover);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .form-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .product {
+      position: relative;
+      max-width: 940px;
+      margin: 72px auto 0;
+      padding: 28px;
+      border-radius: 42px;
+      background: var(--surface);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.09),
+        0 2px 10px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    .editor {
+      padding: 22px 22px 28px;
+      border-radius: 24px 24px 10px 10px;
+      background: #ffffff;
+    }
+
+    .editor-label {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .url-field {
+      min-height: 64px;
+      padding: 20px;
+      border-radius: 15px;
+      background: #f2f2f7;
+      color: #2c2c2e;
+      font-family:
+        ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        Monaco,
+        Consolas,
+        monospace;
+      font-size: clamp(13px, 2vw, 17px);
+      line-height: 1.45;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      margin: 0 1px -0.2em;
+      background: var(--blue);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .keyboard {
+      padding: 14px;
+      border-radius: 10px 10px 24px 24px;
+      background: var(--keyboard);
+    }
+
+    .arrow-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .letter-row {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+
+    .letter-row.middle {
+      padding: 0 3.8%;
+      grid-template-columns: repeat(9, 1fr);
+    }
+
+    .letter-row.bottom {
+      padding: 0 8%;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    .key {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      border-radius: 7px;
+      background: var(--key);
+      color: #161617;
+      font-size: 16px;
+      font-weight: 500;
+      box-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.18),
+        0 1px 2px rgba(0, 0, 0, 0.08);
+      user-select: none;
+    }
+
+    .arrow-row .key {
+      min-height: 52px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .key.muted {
+      background: var(--key-dark);
+    }
+
+    .caption {
+      max-width: 620px;
+      margin: 30px auto 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .use-cases {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.045);
+      color: #515154;
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 20px 0 36px;
+      color: #86868b;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100% - 24px, 1180px);
+      }
+
+      main {
+        padding-top: 48px;
+      }
+
+      h1 {
+        font-size: clamp(46px, 15vw, 68px);
+      }
+
+      .subhead {
+        font-size: 20px;
+      }
+
+      form {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .product {
+        margin-top: 52px;
+        padding: 12px;
+        border-radius: 28px;
+      }
+
+      .editor {
+        padding: 14px 10px 18px;
+      }
+
+      .keyboard {
+        padding: 8px;
+      }
+
+      .letter-row {
+        gap: 4px;
+      }
+
+      .key {
+        min-height: 34px;
+        border-radius: 5px;
+        font-size: 12px;
+      }
+
+      .arrow-row {
+        gap: 5px;
+      }
+
+      .arrow-row .key {
+        min-height: 44px;
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">Precise</div>
+      <a class="header-link" href="#waitlist">Join the waitlist</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Coming to iPhone</p>
+
+        <h1>Move the cursor.<br />Exactly.</h1>
+
+        <p class="subhead">
+          Precise adds dedicated cursor controls to your keyboard, so small edits
+          no longer turn into a fight with the text cursor.
+        </p>
+
+        <div class="signup" id="waitlist">
+          <form
+            name="waitlist"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            action="/success.html"
+          >
+            <input type="hidden" name="form-name" value="waitlist" />
+
+            <p hidden>
+              <label>
+                Do not fill this out:
+                <input name="bot-field" />
+              </label>
+            </p>
+
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="Email address"
+              aria-label="Email address"
+              required
+            />
+
+            <button type="submit">Join early access</button>
+          </form>
+
+          <p class="form-note">TestFlight invitations and product updates only.</p>
+        </div>
+
+        <div class="product" aria-label="Preview of the Precise keyboard">
+          <div class="editor">
+            <div class="editor-label">Editing a URL</div>
+            <div class="url-field">
+              https://www.apple.com/iph<span class="cursor"></span>noe-16-pro
+            </div>
+          </div>
+
+          <div class="keyboard" aria-hidden="true">
+            <div class="arrow-row">
+              <div class="key">≪</div>
+              <div class="key">←</div>
+              <div class="key">→</div>
+              <div class="key">≫</div>
+            </div>
+
+            <div class="letter-row">
+              <div class="key">Q</div>
+              <div class="key">W</div>
+              <div class="key">E</div>
+              <div class="key">R</div>
+              <div class="key">T</div>
+              <div class="key">Y</div>
+              <div class="key">U</div>
+              <div class="key">I</div>
+              <div class="key">O</div>
+              <div class="key">P</div>
+            </div>
+
+            <div class="letter-row middle">
+              <div class="key">A</div>
+              <div class="key">S</div>
+              <div class="key">D</div>
+              <div class="key">F</div>
+              <div class="key">G</div>
+              <div class="key">H</div>
+              <div class="key">J</div>
+              <div class="key">K</div>
+              <div class="key">L</div>
+            </div>
+
+            <div class="letter-row bottom">
+              <div class="key muted">⇧</div>
+              <div class="key">Z</div>
+              <div class="key">X</div>
+              <div class="key">C</div>
+              <div class="key">V</div>
+              <div class="key">B</div>
+              <div class="key muted">⌫</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="caption">
+          Built for URLs, long prompts, filenames, code, and every other place
+          where one character matters.
+        </p>
+
+        <div class="use-cases" aria-label="Use cases">
+          <span class="chip">URLs</span>
+          <span class="chip">Prompts</span>
+          <span class="chip">Filenames</span>
+          <span class="chip">Code</span>
+          <span class="chip">Messages</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Precise. Built by Javokhir.</footer>
+  </div>
+</body>
+</html>
